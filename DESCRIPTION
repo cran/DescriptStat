@@ -1,0 +1,42 @@
+Package: DescriptStat
+Type: Package
+Title: Descriptive Statistics, Line Plots and Correlation Plots
+Version: 0.1.0
+Authors@R: 
+    person(given = c("Hamdan", "Bukenya"),
+           family = "Ntare",
+           role = c("aut", "cre"),
+           email = "hamntare2013@hotmail.com")
+Description: Descriptive statistics are often carried out piecemeal: basic
+    statistics such as the mean, median, standard deviation and variance are
+    computed separately, and autocorrelation, normality and stationarity tests
+    are then run with different packages, after which the researcher must check
+    their statistical significance by hand. One call to DescriptStat() returns a
+    single publication-ready table of descriptive statistics together with the
+    Jarque-Bera (1987) <doi:10.2307/1403192> normality test, the Ljung-Box (1978)
+    <doi:10.1093/biomet/65.2.297> autocorrelation test and the Augmented
+    Dickey-Fuller test of Said and Dickey (1984) <doi:10.1093/biomet/71.3.599>,
+    with significance stars attached automatically. LinePlot() draws
+    publication-quality stacked or overlaid line plots of returns and prices
+    with shaded event periods, and CorrelationPlot() draws Pearson, Spearman or
+    Kendall correlation heatmaps whose triangles can show colours, numbers or
+    scatter plots. Example S&P 500 price and return datasets are included, and a
+    vignette explains the application of the package step by step.
+License: GPL-3
+Encoding: UTF-8
+LazyData: true
+Depends: R (>= 4.1.0)
+Imports: cowplot (>= 1.1.0), dplyr (>= 1.0.0), fBasics, ggplot2 (>=
+        3.4.0), grDevices, grid, kableExtra, knitr, patchwork (>=
+        1.1.0), scales, stats, tools, tseries, utils
+Suggests: randomcoloR, rmarkdown, testthat (>= 3.0.0)
+VignetteBuilder: knitr
+Config/testthat/edition: 3
+URL: https://github.com/Ntare2013/SP500_Stocks_Prices_Returns
+RoxygenNote: 7.3.1
+NeedsCompilation: no
+Packaged: 2026-11-23 15:49:41 UTC; root
+Author: Hamdan Bukenya Ntare [aut, cre]
+Maintainer: Hamdan Bukenya Ntare <hamntare2013@hotmail.com>
+Repository: CRAN
+Date/Publication: 2026-12-18 15:10:02 UTC

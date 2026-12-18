@@ -1,0 +1,115 @@
+---
+title: "DescriptStat: a step-by-step guide"
+author: "Hamdan Bukenya Ntare"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{DescriptStat: a step-by-step guide}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.align = "center",
+                      dpi = 96)
+```
+
+DescriptStat replaces a piecemeal workflow (basic statistics in one place,
+normality, autocorrelation and stationarity tests in others, significance
+checked by hand) with three commands:
+
+| Command | Output |
+|---|---|
+| `DescriptStat()` | One table: descriptive statistics + JB, LB and ADF tests with significance stars |
+| `LinePlot()` | Stacked/overlaid line plots of returns and prices with shaded events |
+| `CorrelationPlot()` | Correlation heatmap with colours, numbers or scatter plots |
+
+## Step 1: Load the package and the data
+
+```{r}
+library(DescriptStat)
+dim(SP500_Stocks_Returns)
+head(SP500_Stocks_Returns[, 1:6], 3)
+```
+
+Your own data must have `Date` as the first column and one column per
+asset. Save the CSV files in the working directory (type `getwd()` to see
+it) and read them with `ReadData()`:
+
+```{r, eval = FALSE}
+getwd()
+returns <- ReadData("SP500_Stocks_Returns.csv")
+prices  <- ReadData("SP500_Stocks_Prices.csv")
+```
+
+## Step 2: Descriptive statistics and diagnostic tests
+
+```{r}
+tab <- DescriptStat(SP500_Stocks_Returns[, 1:9], view = FALSE)
+tab
+```
+
+The `signif` argument sets the level at which the test conclusions are
+stated (default 5%); `decision = TRUE` adds Yes/No columns:
+
+```{r}
+DescriptStat(SP500_Stocks_Returns[, 1:5], signif = 0.01, decision = TRUE,
+             view = FALSE)
+```
+
+In RStudio the formatted table opens in the Viewer. To save it:
+
+```{r, eval = FALSE}
+DescriptStat(SP500_Stocks_Returns, file = "Table1.html")   # formatted
+DescriptStat(SP500_Stocks_Returns, file = "Table1.csv")    # opens in Excel
+```
+
+If prices are used by mistake, the tests are left out with a warning:
+
+```{r}
+DescriptStat(SP500_Stocks_Prices[, 1:4], view = FALSE)
+```
+
+## Step 3: Line plots with events
+
+```{r, fig.width = 7.5, fig.height = 4.6}
+events <- list(start = c("2015-06-12", "2018-10-01", "2020-01-02",
+                         "2022-02-24"),
+               end   = c("2016-02-28", "2018-12-24", "2020-06-30",
+                         "2022-05-24"))
+LinePlot(SP500_Stocks_Returns, SP500_Stocks_Prices,
+         vars = c("SPX", "AAPL", "JPM", "BA"),
+         eventdates = events,
+         eventnames = c("Chinese Stock Market Crash",
+                        "Global Stock Market Sell-off",
+                        "COVID-19 Pandemic", "Russian Invasion of Ukraine"),
+         keytitle = "Crises")
+```
+
+All variables in two columns, saved for publication:
+
+```{r, eval = FALSE}
+LinePlot(SP500_Stocks_Returns, SP500_Stocks_Prices, ncol = 2,
+         eventdates = events, eventnames = c("China", "Sell-off",
+                                             "COVID-19", "Ukraine"),
+         file = "LinePlot.pdf")
+```
+
+## Step 4: Correlation plots
+
+```{r, fig.width = 6, fig.height = 6.2}
+CorrelationPlot(SP500_Stocks_Returns[, 1:12])
+```
+
+Scatter plots with loess fits in the lower triangle, significance stars on
+the numbers:
+
+```{r, fig.width = 6, fig.height = 6.2}
+CorrelationPlot(SP500_Stocks_Returns[, 1:7], method = "pearson",
+                lowertriang = "scatter2", signif = TRUE, keypos = "bottom")
+```
+
+## References
+
+Jarque, C.M. and Bera, A.K. (1987) International Statistical Review, 55(2),
+163-172. Ljung, G.M. and Box, G.E.P. (1978) Biometrika, 65(2), 297-303.
+Said, S.E. and Dickey, D.A. (1984) Biometrika, 71(3), 599-607.
